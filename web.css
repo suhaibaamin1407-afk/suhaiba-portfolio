@@ -1,0 +1,854 @@
+ /* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #100c1d;
+    color: #ffffff;
+}
+
+/* COLOURS */
+:root {
+    --purple: #a970ff;
+    --light-purple: #d1b5ff;
+    --dark: #100c1d;
+    --card: #1d1630;
+    --text: #c7bfd5;
+}
+
+/* NAVBAR */
+header {
+    background: #171126;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #302344;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+ 
+.profile-circle{
+    width :300px;
+    height: 300px;
+    border :5px solid #c084fc;
+    border-radius: 80%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #c084fc;
+    font-size: 250px;
+    
+
+    box-shadow: 0 0 20px  #c084fc;
+
+    animation : circleglow 3s
+    infinite alternate;
+}
+
+/* S letter animation */
+ .profile-circle b{
+    display: inline-block;
+    animation: letterMove 5s ease-in-out infinite;
+    text-shadow:0 0 15px #c084fc ;
+ }
+
+ /* circle glow */
+
+ @keyframes circleglow{
+    from{
+        box-shadow: 0 0 10px #c084fc;
+    }
+    to{
+        box-shadow: 0 0 35px #c084fc,  0 0 60px #9333ea;
+    }
+ }
+ /* letter animaton */
+
+ @keyframes letterMove{
+    0% , 100% {
+        transform: scale(1) rotate(0deg);
+    }
+     50% {
+        transform: scale(1.2 ) rotate(10deg);
+     }
+ }
+
+ /* hover effect */
+
+ .profile-circle:hover {
+    transform: scale(1.05);
+    transition: 0.4s;
+ }
+/* HERO SECTION */
+.hero {
+    min-height: 600px;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    background:
+        radial-gradient(circle at 85% 40%,
+        #39205d 0%, #100c1d 48%);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.welcome {
+    color: var(--purple);
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero h2 {
+    font-size: 23px;
+    color: var(--light-purple);
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    background: var(--purple);
+    color: #160d25;
+    padding: 13px 25px;
+    border-radius: 7px;
+    border: 1px solid var(--purple);
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.btn.outline {
+    background: transparent;
+    color: white;
+}
+
+.btn.outline:hover {
+    background: var(--purple);
+    color: #160d25;
+}
+
+/* PROFILE PHOTO */
+.hero-image {
+    flex-shrink: 0;
+    width: 300px;
+    height: 300px;
+    border: 5px solid var(--purple);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 40px #8b4fe677;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* COMMON SECTION */
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section-subtitle {
+    color: var(--purple);
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 45px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: var(--purple);
+    margin: 12px auto;
+}
+
+/* ABOUT */
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    text-align: left;
+}
+
+.about-image {
+    width: 250px;
+    height: 300px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid var(--purple);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-text {
+    max-width: 550px;
+}
+
+.about-text h3 {
+    font-size: 25px;
+    color: var(--light-purple);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-text .btn {
+    margin-top: 10px;
+}
+
+/* EDUCATION */
+.education {
+    background: #171126;
+}
+
+.education-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.education-card {
+    background: var(--card);
+    padding: 30px 20px;
+    border-radius: 12px;
+    border-bottom: 3px solid var(--purple);
+}
+
+.education-card h3 {
+    color: var(--light-purple);
+    margin-bottom: 15px;
+}
+
+.education-card p {
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.education-card span {
+    color: var(--purple);
+    font-size: 14px;
+}
+
+/* SKILLS */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 30px 15px;
+    border-radius: 12px;
+    border: 1px solid #33234a;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 5px 25px #a970ff22;
+}
+
+.skill-icon {
+  width: 60px;
+  height: 60px;
+  background: #c084fc;
+  color: white;
+  border-radius: 50%; /* isse circle banega */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 15px auto;
+}
+
+.skill-card h3 {
+    color: var(--light-purple);
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* PROJECTS */
+.projects {
+    background: #171126;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: var(--card);
+    padding: 30px 22px;
+    text-align: left;
+    border-radius: 12px;
+    border: 1px solid #33234a;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.project-number {
+    color: var(--purple);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    color: var(--light-purple);
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.project-card span {
+    color: var(--purple);
+    font-size: 12px;
+}
+
+/* CONTACT */
+.contact-description {
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+#contactForm {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid #49365f;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: var(--purple);
+}
+
+#contactForm textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#contactForm button {
+    font-size: 15px;
+}
+
+#formStatus {
+    margin-top: 20px;
+    color: var(--light-purple);
+}
+
+/* FOOTER */
+footer {
+    background: #171126;
+    padding: 30px 10%;
+    text-align: center;
+    border-top: 1px solid #302344;
+}
+
+footer h3 {
+    color: var(--purple);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.copyright {
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 850px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 18px;
+        padding-top: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 230px;
+        height: 230px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .education-container,
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* PURE PORTFOLIO DOTTED STARS */
+body {
+  position: relative;
+  background-color: #1a0b2e;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, white 50%, transparent 50%),
+    radial-gradient(1px 1px at 130px 90px, #e0b0ff 50%, transparent 50%),
+    radial-gradient(2px 2px at 260px 160px, white 50%, transparent 50%),
+    radial-gradient(1px 1px at 380px 50px, white 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 480px 220px, #d8a7ff 50%, transparent 50%),
+    radial-gradient(1px 1px at 80px 200px, white 50%, transparent 50%);
+  background-size: 350px 280px;
+  background-repeat: repeat;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* Sab content stars ke upar rahe */
+header, section, footer, .hero, main {
+  position: relative;
+  z-index: 1;
+}
+
+
+@media (max-width: 550px) {
+
+    .section {
+        padding: 60px 7%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .education-container,
+    .projects-container,
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        width: 210px;
+        height: 250px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .hero-image {
+        width: 200px;
+        height: 200px;
+    }
+}   
+/* Role Changing Animation */
+.role-text {
+  color: white;
+}
+
+.role {
+  color: #c084fc;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 3px solid #c084fc;
+  animation: cursor 0.7s step-end infinite;
+}
+
+.role::after {
+  content: "Web Designer";
+  animation: changeRole 6s infinite;
+}
+
+@keyframes changeRole {
+  0%, 45% {
+    content: "Web Designer";
+  }
+  50%, 95% {
+    content: "Digital Marketer";
+  }
+}
+
+@keyframes cursor {
+  50% { border-color: transparent; }
+}
+/* Skills Cards Animation */
+
+/* 1. Card aane wali animation */
+.skill-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: cardAao 0.8s ease both;
+}
+
+/* Ek-ek karke aayenge */
+.skill-card:nth-child(1) { animation-delay: 0.1s; }
+.skill-card:nth-child(2) { animation-delay: 0.2s; }
+.skill-card:nth-child(3) { animation-delay: 0.3s; }
+.skill-card:nth-child(4) { animation-delay: 0.4s; }
+.skill-card:nth-child(5) { animation-delay: 0.5s; }
+.skill-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes cardAao {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Mouse le jaane par card upar uthega */
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(192, 132, 252, 0.35);
+  border-color: #c084fc;
+}
+
+/* 3. Icon bounce karega */
+.skill-card:hover .skill-icon {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+.skill-icon {
+  transition: transform 0.4s ease;
+}
+/* Education Animation */
+
+.education-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: eduAao 0.8s ease both;
+}
+
+/* Ek-ek karke aayenge */
+.education-card:nth-child(1) { animation-delay: 0.1s; }
+.education-card:nth-child(2) { animation-delay: 0.3s; }
+.education-card:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes eduAao {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mouse le jane par upar uthega */
+.education-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(192, 132, 252, 0.35);
+  border-color: #c084fc;
+}
+
+/* Title wali line ka animation */
+.education-card h3 {
+  transition: color 0.3s ease;
+}
+
+.education-card:hover h3 {
+  color: #c084fc;
+}
+/* Education Center Fix */
+.education-container {
+  display: flex;
+  justify-content: center; /* saare cards beech me */
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.education-card {
+  text-align: center; /* andar ka text bhi center */
+}
+/* BOLD DOTTED STARS - SABSE UPAR */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px, #ffffff 50%, transparent 50%),
+    radial-gradient(2px 2px at 130px 90px, #ffffff 50%, transparent 50%),
+    radial-gradient(3px 3px at 260px 160px, #ffffff 50%, transparent 50%),
+    radial-gradient(2px 2px at 380px 50px, #e9c6ff 50%, transparent 50%),
+    radial-gradient(2.5px 2.5px at 480px 220px, #ffffff 50%, transparent 50%),
+    radial-gradient(2px 2px at 80px 200px, #ffffff 50%, transparent 50%);
+  background-size: 400px 220px;
+  background-repeat: repeat;
+  opacity: 0.9;
+}
+/* TEXT AANE WALA ANIMATION */
+.hero h1, .hero h3, .hero p {
+  animation: slideUp 1s ease forwards;
+  opacity: 0;
+}
+
+.hero h1 { animation-delay: 0.2s; }
+.hero h3 { animation-delay: 0.5s; }
+.hero p { animation-delay: 0.8s; }
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+/* SCROLL ANIMATION - SAB SECTIONS KE LIYE */
+.about, .education, .skills, .projects, .contact {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.about.show, .education.show, .skills.show, .projects.show, .contact.show {
+  opacity: 1;
+  transform: translateY(0px);
+}
+
+/* Skills ki bar bhi bharegi */
+.skills .bar {
+  transition: width 1s ease;
+}
+
+/* OUTER CIRCLE - SKILLS BOUNCE KARENGI */
+.orbit-box {
+  width: 340px;
+  height: 340px;
+  margin: 60px auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.center-s {
+  font-size: 130px;
+  font-weight: 900;
+  color: #e9c6ff;
+  text-shadow: 0 0 30px #a855f7;
+  z-index: 1;
+}
+
+/* Circle ab ghoomega NAHI, sirf rukaa rahega */
+.orbit {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px solid #a855f7;
+  border-radius: 50%;
+}
+
+.skill {
+  position: absolute;
+  background: #2a0a4a;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid #a855f7;
+  box-shadow: 0 0 12px #a855f7;
+  z-index: 10;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Sab alag-alag time pe bounce karenge */
+.s1 { top: -16px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+.s2 { top: 12%; right: -30px; animation-delay: 0.3s; }
+.s3 { bottom: 12%; right: -30px; animation-delay: 0.6s; }
+.s4 { bottom: -16px; left: 50%; transform: translateX(-50%); animation-delay: 0.9s; }
+.s5 { bottom: 12%; left: -30px; animation-delay: 1.2s; }
+.s6 { top: 12%; left: -30px; animation-delay: 1.5s; }
+
+/* BOUNCE ANIMATION */
+@keyframes bounce {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -12px; }
+}
+.circle {
+  border: 6px solid #d8a7ff;
+  box-shadow: 0 0 25px #a855f7;
+}
